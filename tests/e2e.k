@@ -25,5 +25,7 @@ fn main() {
     check(raw, false, str("docker.io/library/k3s@sha256:", hash));
     check(raw, true, str("docker.io/library/k3s:v1@sha256:", hash));
     bad(hash); bad("rancher/Pause"); bad("ns//a"); bad("[::zzz]/x"); bad("localhost:0/a"); bad("a..b/c"); bad("a___b"); bad("x@sha256:a"); bad("ubuntu:-test"); bad("http://localhost/a"); bad("x/"); bad("foo\0");
+    check("127.0.0.1:5000/ns/app:v1", true, "127.0.0.1:5000/ns/app:v1");
+    bad("[127.0.0.1]/ns/app");
     print("E2E OK");
 }
