@@ -2,17 +2,17 @@ namespace container_reference;
 import std;
 import .internal.ref_ip;
 struct Parts { registry_end: i64 = 0, repository_end: i64 = 0, tag_start: i64 = 0, tag_end: i64 = 0, digest_start: i64 = 0 }
-fn reference_diagnostic(rc: i64) -> const u8[:] {
+inline fn reference_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "empty or oversized image name"; }
     if rc == 2 { return "invalid registry or port"; } if rc == 3 { return "invalid repository component"; }
     if rc == 4 { return "invalid or missing tag"; } return "expected sha256 digest";
 }
-fn alpha(c: u8) -> bool { return (c >= 97 && c <= 122) || (c >= 48 && c <= 57); }
-fn word(c: u8) -> bool { return alpha(c) || (c >= 65 && c <= 90); }
-fn lower_hex(s: const u8[:]) -> bool {
+inline fn alpha(c: u8) -> bool { return (c >= 97 && c <= 122) || (c >= 48 && c <= 57); }
+inline fn word(c: u8) -> bool { return alpha(c) || (c >= 65 && c <= 90); }
+inline fn lower_hex(s: const u8[:]) -> bool {
     for c in s { if !(c >= 48 && c <= 57) && !(c >= 97 && c <= 102) { return false; } } return true;
 }
-fn component(s: const u8[:]) -> bool {
+inline fn component(s: const u8[:]) -> bool {
     if s.len == 0 || !alpha(s[0]) { return false; }
     var p = 1;
     while p < s.len {
